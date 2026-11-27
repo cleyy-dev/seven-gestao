@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seven Gestão | Marcenaria</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="brand"><div class="brand-mark">7</div><div><strong>SEVEN</strong><small>GESTÃO</small></div></div>
+        <p class="menu-label">MENU PRINCIPAL</p>
+        <button class="menu-item active" data-page="dashboard"><span>▦</span> Visão geral</button>
+        <button class="menu-item" data-page="clientes"><span>♙</span> Clientes</button>
+        <button class="menu-item" data-page="servicos"><span>▤</span> Ordens de serviço</button>
+        <div class="sidebar-bottom"><div class="avatar">S</div><div><strong>Seven Marcenaria</strong><small>Gestão de serviços</small></div></div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div><span class="eyebrow">SEVEN MARCENARIA</span><h1 id="page-title">Visão geral</h1></div>
+            <div class="top-note"><span class="status-dot"></span> Sistema local</div>
+        </header>
+
+        <section id="dashboard-page" class="page">
+            <div class="welcome">
+                <div><span class="eyebrow light">PAINEL DE CONTROLE</span><h2>Organize sua produção.</h2>
+                <p>Acompanhe clientes e serviços da sua marcenaria em um só lugar.</p></div>
+                <div class="welcome-icon">✦</div>
+            </div>
+            <div class="stats">
+                <article class="stat-card"><div class="stat-top"><span>Clientes cadastrados</span><span class="stat-icon">♙</span></div><strong id="total-clientes">0</strong><small>Clientes registrados</small></article>
+                <article class="stat-card"><div class="stat-top"><span>Total de serviços</span><span class="stat-icon">▤</span></div><strong id="total-servicos">0</strong><small>Ordens cadastradas</small></article>
+                <article class="stat-card"><div class="stat-top"><span>Em produção</span><span class="stat-icon orange">⚙</span></div><strong id="em-producao">0</strong><small>Serviços em andamento</small></article>
+                <article class="stat-card"><div class="stat-top"><span>Concluídos</span><span class="stat-icon green">✓</span></div><strong id="concluidos">0</strong><small>Serviços finalizados</small></article>
+            </div>
+            <div class="section-heading"><div><span class="eyebrow">ACOMPANHAMENTO</span><h2>Serviços recentes</h2></div><button class="btn btn-primary" onclick="abrirPagina('servicos')">+ Novo serviço</button></div>
+            <div class="table-card"><div class="table-wrap"><table><thead><tr><th>CLIENTE</th><th>SERVIÇO</th><th>ENTREGA</th><th>STATUS</th></tr></thead><tbody id="recentes-body"><tr><td colspan="4" class="empty">Nenhum serviço cadastrado.</td></tr></tbody></table></div></div>
+        </section>
+
+        <section id="clientes-page" class="page hidden">
+            <div class="section-heading"><div><span class="eyebrow">CADASTROS</span><h2>Clientes</h2><p class="muted">Gerencie os contatos dos seus clientes.</p></div></div>
+            <div class="content-grid">
+                <div class="form-card"><h3 id="cliente-form-title">Novo cliente</h3>
+                    <form id="cliente-form">
+                        <input type="hidden" id="cliente-id">
+                        <label>Nome completo *</label><input id="cliente-nome" required placeholder="Ex.: João da Silva">
+                        <label>Telefone</label><input id="cliente-telefone" placeholder="(00) 00000-0000">
+                        <label>E-mail</label><input id="cliente-email" type="email" placeholder="cliente@email.com">
+                        <div class="form-actions"><button class="btn btn-primary" type="submit">Salvar cliente</button><button class="btn btn-light" type="button" onclick="limparCliente()">Limpar</button></div>
+                    </form>
+                </div>
+                <div class="table-card"><div class="card-title"><h3>Clientes cadastrados</h3><input class="search" id="busca-cliente" placeholder="Buscar cliente..."></div><div class="table-wrap"><table><thead><tr><th>NOME</th><th>TELEFONE</th><th>AÇÕES</th></tr></thead><tbody id="clientes-body"></tbody></table></div></div>
+            </div>
+        </section>
+
+        <section id="servicos-page" class="page hidden">
+            <div class="section-heading"><div><span class="eyebrow">PRODUÇÃO</span><h2>Ordens de serviço</h2><p class="muted">Cadastre e acompanhe os trabalhos contratados.</p></div></div>
+            <div class="content-grid">
+                <div class="form-card"><h3 id="servico-form-title">Nova ordem de serviço</h3>
+                    <form id="servico-form">
+                        <input type="hidden" id="servico-id">
+                        <label>Cliente *</label><select id="servico-cliente" required><option value="">Selecione um cliente</option></select>
+                        <label>Descrição do serviço *</label><textarea id="servico-descricao" required rows="3" placeholder="Ex.: Guarda-roupa planejado"></textarea>
+                        <label>Valor (R$)</label><input id="servico-valor" type="number" min="0" step="0.01" value="0">
+                        <label>Data de entrega</label><input id="servico-data" type="date">
+                        <label>Status</label><select id="servico-status"><option>Orçamento</option><option>Aguardando aprovação</option><option>Em produção</option><option>Concluído</option><option>Entregue</option></select>
+                        <div class="form-actions"><button class="btn btn-primary" type="submit">Salvar serviço</button><button class="btn btn-light" type="button" onclick="limparServico()">Limpar</button></div>
+                    </form>
+                </div>
+                <div class="table-card"><div class="card-title"><h3>Serviços cadastrados</h3><input class="search" id="busca-servico" placeholder="Buscar serviço..."></div><div class="table-wrap"><table><thead><tr><th>CLIENTE / SERVIÇO</th><th>VALOR</th><th>STATUS</th><th>AÇÕES</th></tr></thead><tbody id="servicos-body"></tbody></table></div></div>
+            </div>
+        </section>
+        <footer>Seven Gestão · Projeto Integrador de Programação Web</footer>
+    </main>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
